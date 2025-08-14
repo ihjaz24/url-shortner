@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>URL Shortener</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>Shorten your link</h1>
+
+    <form id="shorten-form" class="card">
+      <input id="url-input" name="url" type="text" placeholder="Paste long URL here" autocomplete="off"/>
+      <button id="shorten-btn" type="submit">Shorten</button>
+    </form>
+
+    <div id="result" class="card hidden">
+      <label>Short URL</label>
+      <div id="short-output"></div>
+      <button id="copy-btn">Copy</button>
+    </div>
+
+    <p class="muted">Open <a href="{{ url_for('admin') }}">Admin</a> to view recent links.</p>
+  </main>
+
+  <script>
+    const BASE_URL = "{{ base_url }}";
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
